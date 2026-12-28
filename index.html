@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>카페 온기 — 동네 골목의 따뜻한 쉼터</title>
+  <meta name="description" content="직접 내린 따뜻한 커피와 매일 굽는 스콘이 있는 동네 카페, 카페 온기(Café Ongi)를 소개합니다.">
+  <!-- 따뜻한 감성의 한글 웹폰트 (오프라인 환경에서는 시스템 기본 폰트로 자동 대체됩니다) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================================
+       디자인 시스템 (색상이나 글꼴을 바꾸고 싶다면 아래 변수를 수정하세요)
+       ===================================================================== */
+    :root {
+      --bg-cream: #FBF7F1;
+      --bg-oat: #F3ECE2;
+      --bg-card: #FFFDF9;
+      --bg-espresso: #3A281E;
+      --text-main: #3B2A20;
+      --text-sub: #6F5A4D;
+      --text-muted: #8C7668;
+      --accent: #B86B3B;
+      --accent-dark: #9A552B;
+      --accent-soft: #F3E1D2;
+      --latte-gold: #D7A474;
+      --border: #E6DACB;
+      --sage-bg: #E8F0E6;
+      --sage-text: #2F5D3A;
+      --closed-bg: #F5E6E1;
+      --closed-text: #8E3B2B;
+      --shadow-sm: 0 4px 14px rgba(59, 42, 32, 0.06);
+      --shadow-md: 0 12px 32px rgba(59, 42, 32, 0.09);
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+      --header-h: 68px;
+      --font-serif: "Noto Serif KR", "Batang", "AppleMyungjo", Georgia, serif;
+      --font-sans: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text-main);
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(215, 164, 116, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 90% 24%, rgba(184, 107, 59, 0.08) 0%, transparent 38%);
+      overflow-x: clip;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    h1, h2, h3, p, ul, dl, dd {
+      margin: 0;
+    }
+
+    ul {
+      padding: 0;
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 68px 0;
+      scroll-margin-top: calc(var(--header-h) + 12px);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 200;
+      padding: 10px 16px;
+      background: var(--bg-espresso);
+      color: #FFFDF9;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    /* =====================================================================
+       공통 섹션 타이틀 & 버튼
+       ===================================================================== */
+    .section-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 40px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: var(--latte-gold);
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 3.6vw, 2.15rem);
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .section-desc {
+      color: var(--text-sub);
+      font-size: 15.5px;
+      word-break: keep-all;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 24px;
+      border-radius: var(--radius-pill);
+      font-size: 15px;
+      font-weight: 600;
+      border: 1.5px solid transparent;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #FFFDF9;
+      box-shadow: 0 6px 16px rgba(184, 107, 59, 0.24);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(154, 85, 43, 0.28);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--latte-gold);
+      background-color: var(--bg-oat);
+      transform: translateY(-2px);
+    }
+
+    /* =====================================================================
+       상단 고정 내비게이션
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-h);
+      background-color: rgba(251, 247, 241, 0.9);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(230, 218, 203, 0.7);
+      transition: box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .site-header.scrolled {
+      background-color: rgba(251, 247, 241, 0.97);
+      box-shadow: 0 6px 20px rgba(59, 42, 32, 0.06);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .menu-toggle:hover {
+      background: var(--bg-oat);
+    }
+
+    .nav-menu {
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      background: #FFFDF9;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 12px 24px rgba(59, 42, 32, 0.08);
+      padding: 12px 20px 20px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-menu.open {
+      display: flex;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: 12px;
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--text-sub);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      background: var(--bg-oat);
+      color: var(--accent);
+    }
+
+    /* =====================================================================
+       히어로 섹션 (첫 화면)
+       ===================================================================== */
+    .hero {
+      padding: 40px 0 60px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 6.2vw, 3.05rem);
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      color: var(--text-sub);
+      line-height: 1.8;
+      max-width: 480px;
+      margin-bottom: 28px;
+      word-break: keep-all;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-card {
+      width: 100%;
+      max-width: 410px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 20px 24px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .hero-illustration {
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+      background: linear-gradient(160deg, #F7EFE3 0%, #EFE2D0 100%);
+    }
+
+    .hero-caption {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 4px;
+    }
+
+    .hero-caption-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .hero-caption-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .hero-caption-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       가게 소개 섹션
+       ===================================================================== */
+    .about-section {
+      background: var(--bg-oat);
+      border-top: 1px solid rgba(230, 218, 203, 0.7);
+      border-bottom: 1px solid rgba(230, 218, 203, 0.7);
+    }
+
+    .about-story {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      max-width: 780px;
+      margin: 0 auto 28px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .about-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.1rem, 2.6vw, 1.32rem);
+      font-weight: 600;
+      color: var(--accent-dark);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .about-story p {
+      color: var(--text-sub);
+      font-size: 15.5px;
+      line-height: 1.85;
+      word-break: keep-all;
+    }
+
+    .about-story p + p {
+      margin-top: 10px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .feature-card h3 {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .feature-card p {
+      font-size: 14.5px;
+      color: var(--text-sub);
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    /* =====================================================================
+       대표 메뉴 3개 섹션
+       ===================================================================== */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .menu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--latte-gold);
+    }
+
+    .menu-thumb {
+      position: relative;
+      background: linear-gradient(160deg, #F6EDE0 0%, #ECDEC9 100%);
+      padding: 16px;
+      display: grid;
+      place-items: center;
+    }
+
+    .menu-thumb svg {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+    }
+
+    .menu-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 253, 249, 0.92);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent-dark);
+    }
+
+    .menu-body {
+      padding: 20px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .menu-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .menu-name {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .menu-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      white-space: nowrap;
+    }
+
+    .menu-desc {
+      font-size: 14.5px;
+      color: var(--text-sub);
+      line-height: 1.7;
+      margin-bottom: 14px;
+      word-break: keep-all;
+      flex: 1;
+    }
+
+    .menu-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .menu-footnote {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+
+    /* =====================================================================
+       영업시간 & 오시는 길 섹션
+       ===================================================================== */
+    .visit-section {
+      background: var(--bg-oat);
+      border-top: 1px solid rgba(230, 218, 203, 0.7);
+    }
+
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      scroll-margin-top: calc(var(--header-h) + 12px);
+    }
+
+    .card-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-heading-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .card-heading h3 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--bg-oat);
+      color: var(--text-sub);
+    }
+
+    .status-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .status-pill.open {
+      background: var(--sage-bg);
+      color: var(--sage-text);
+    }
+
+    .status-pill.closed {
+      background: var(--closed-bg);
+      color: var(--closed-text);
+    }
+
+    .hours-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hours-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #FAF5EE;
+      font-size: 15px;
+    }
+
+    .hours-row dt {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .hours-row dd {
+      color: var(--text-sub);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .hours-row.is-holiday dd {
+      color: var(--closed-text);
+      font-weight: 600;
+    }
+
+    .notice-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(215, 164, 116, 0.14);
+      border-left: 3px solid var(--accent);
+      font-size: 14px;
+      color: var(--text-sub);
+      line-height: 1.65;
+      margin-top: auto;
+      word-break: keep-all;
+    }
+
+    .notice-box strong {
+      color: var(--text-main);
+    }
+
+    .map-frame {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #F4EBDD;
+    }
+
+    .map-frame svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .address-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .address-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+      word-break: keep-all;
+    }
+
+    .direction-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14.5px;
+      color: var(--text-sub);
+    }
+
+    .direction-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      word-break: keep-all;
+    }
+
+    .direction-dot {
+      color: var(--accent);
+      font-weight: 700;
+      line-height: 1.65;
+      flex-shrink: 0;
+    }
+
+    .location-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .location-actions .btn {
+      flex: 1 1 150px;
+      min-height: 46px;
+      padding: 0 18px;
+      font-size: 14.5px;
+    }
+
+    .copy-feedback {
+      font-size: 13px;
+      color: var(--sage-text);
+      min-height: 20px;
+    }
+
+    /* =====================================================================
+       푸터
+       ===================================================================== */
+    .site-footer {
+      background: var(--bg-espresso);
+      color: #EADFD2;
+      padding: 40px 0 36px;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: #FFFDF9;
+      margin-bottom: 6px;
+    }
+
+    .footer-tagline {
+      font-size: 14px;
+      color: #CDBBA8;
+      margin-bottom: 18px;
+    }
+
+    .footer-info {
+      font-size: 13.5px;
+      color: #C7B5A2;
+      line-height: 1.8;
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    .footer-copy {
+      font-size: 12.5px;
+      color: #9E8B78;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 253, 249, 0.12);
+    }
+
+    /* =====================================================================
+       부드러운 등장 효과 (JS 활성 시 적용)
+       ===================================================================== */
+    .js-reveal .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .js-reveal .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .js-reveal .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* =====================================================================
+       태블릿 & 데스크톱 반응형 레이아웃
+       ===================================================================== */
+    @media (min-width: 640px) {
+      .hero-actions {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .about-story {
+        padding: 36px 40px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 28px;
+      }
+
+      section {
+        padding: 84px 0;
+      }
+
+      .menu-toggle {
+        display: none;
+      }
+
+      .nav-menu {
+        position: static;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 6px;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        padding: 0;
+      }
+
+      .nav-link {
+        min-height: 40px;
+        padding: 0 14px;
+        font-size: 15px;
+      }
+
+      .hero {
+        padding: 64px 0 80px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 44px;
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .feature-card {
+        flex-direction: column;
+        padding: 24px 22px;
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .visit-grid {
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 24px;
+      }
+
+      .info-card {
+        padding: 30px 28px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .menu-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 바로 이동</a>
+
+  <!-- 상단 고정 내비게이션 -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <!-- 여기서 카페 이름을 수정하세요 -->
+      <a href="#top" class="brand" aria-label="카페 온기 맨 위로 이동">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9A552B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5v-4z"/>
+            <path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/>
+            <path d="M8 6c0-1 .8-1.5.8-2.5"/>
+            <path d="M12 6c0-1 .8-1.5.8-2.5"/>
+          </svg>
+        </span>
+        <span>카페 온기</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="메뉴 열기"
+        aria-controls="nav-menu"
+        aria-expanded="false"
+      >
+        <svg id="menu-icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+        <svg id="menu-icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display: none;">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+
+      <nav id="nav-menu" class="nav-menu" aria-label="주요 메뉴">
+        <a class="nav-link" href="#about">소개</a>
+        <a class="nav-link" href="#menu">대표 메뉴</a>
+        <a class="nav-link" href="#hours">영업시간</a>
+        <a class="nav-link" href="#location">오시는 길</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 히어로 섹션 -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            <span>동네 골목의 작은 로스터리 카페</span>
+          </div>
+          <h1 class="hero-title">
+            오늘 하루에<br>
+            작은 <span>온기</span> 한 잔
+          </h1>
+          <p class="hero-subtitle">
+            햇살이 부드럽게 스며드는 창가에서 직접 내린 따뜻한 커피와
+            매일 아침 구운 고소한 스콘을 만나 보세요.
+            잠시 쉬어가도 좋은 우리 동네 카페 온기입니다.
+          </p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary">대표 메뉴 보기</a>
+            <a href="#location" class="btn btn-secondary">오시는 길 안내</a>
+          </div>
+          <div class="hero-meta">
+            <span class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B86B3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3 2"/>
+              </svg>
+              화–금 09:00–21:00
+            </span>
+            <span class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B86B3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/>
+                <circle cx="12" cy="10" r="2.2"/>
+              </svg>
+              서울 마포구 온기길 12
+            </span>
+          </div>
+        </div>
+
+        <!-- 히어로 일러스트 (인라인 SVG) -->
+        <div class="hero-visual">
+          <div class="hero-card">
+            <svg class="hero-illustration" viewBox="0 0 360 300" role="img" aria-label="따뜻한 김이 피어오르는 커피 잔 일러스트">
+              <defs>
+                <radialGradient id="sunGlow" cx="72%" cy="24%" r="55%">
+                  <stop offset="0%" stop-color="#F7CFA2" stop-opacity="0.75"/>
+                  <stop offset="100%" stop-color="#F7EFE3" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="cupBody" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#FFFDF9"/>
+                  <stop offset="68%" stop-color="#F7EEE2"/>
+                  <stop offset="100%" stop-color="#E7D6C2"/>
+                </linearGradient>
+              </defs>
+              <!-- 따뜻한 햇살 원 -->
+              <rect width="360" height="300" fill="url(#sunGlow)"/>
+              <circle cx="268" cy="74" r="44" fill="#F2C99A" opacity="0.55"/>
+              <!-- 테이블 -->
+              <path d="M0 222 Q180 212 360 222 L360 300 L0 300 Z" fill="#DFC7AC"/>
+              <path d="M0 222 Q180 212 360 222" fill="none" stroke="#CFAF8C" stroke-width="2"/>
+              <!-- 작은 식물 잎 -->
+              <g opacity="0.88">
+                <path d="M58 218 Q48 180 34 148" fill="none" stroke="#7A8A69" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M50 184 Q28 175 26 156 Q44 162 50 184 Z" fill="#9BB08A"/>
+                <path d="M44 168 Q62 150 66 132 Q48 140 44 168 Z" fill="#819870"/>
+                <path d="M42 156 Q24 144 22 126 Q38 134 42 156 Z" fill="#A9BC98"/>
+              </g>
+              <!-- 받침 접시 -->
+              <ellipse cx="182" cy="222" rx="92" ry="18" fill="#B89B7D" opacity="0.28"/>
+              <ellipse cx="182" cy="215" rx="84" ry="16" fill="#E8D7C3"/>
+              <ellipse cx="182" cy="212" rx="78" ry="12" fill="#FFFDF9"/>
+              <!-- 커피 잔 손잡이 -->
+              <path d="M238 144 C272 144 274 188 232 190" fill="none" stroke="#FFFDF9" stroke-width="14" stroke-linecap="round"/>
+              <path d="M238 144 C272 144 274 188 232 190" fill="none" stroke="#E2D0BC" stroke-width="2" stroke-linecap="round"/>
+              <!-- 커피 잔 본체 -->
+              <path d="M122 128 L242 128 C242 184 218 212 182 212 C146 212 122 184 122 128 Z" fill="url(#cupBody)" stroke="#DECCB7" stroke-width="1.5"/>
+              <!-- 커피 수면과 라떼 아트 하트 -->
+              <ellipse cx="182" cy="128" rx="60" ry="13" fill="#8F5634"/>
+              <ellipse cx="182" cy="128" rx="54" ry="9.5" fill="#A96A42"/>
+              <path d="M182 134 C170 128 166 123 173 121 C177 120 180 122 182 125 C184 122 187 120 191 121 C198 123 194 128 182 134 Z" fill="#FFF7EC" opacity="0.92"/>
+              <!-- 부드러운 김 -->
+              <g fill="none" stroke="#C59872" stroke-width="3.2" stroke-linecap="round" opacity="0.72">
+                <path d="M158 104 C150 92 164 80 156 66"/>
+                <path d="M184 100 C176 86 192 72 182 54"/>
+                <path d="M210 105 C202 93 216 82 208 68"/>
+              </g>
+              <!-- 테이블 위 원두 3알 -->
+              <g transform="translate(274 238) rotate(-20)">
+                <ellipse cx="0" cy="0" rx="9" ry="6" fill="#5D3A26"/>
+                <path d="M-7 0 Q0 -2 7 0" stroke="#3A2215" stroke-width="1.5" fill="none"/>
+              </g>
+              <g transform="translate(296 244) rotate(24)">
+                <ellipse cx="0" cy="0" rx="8" ry="5.5" fill="#6B442C"/>
+                <path d="M-6 0 Q0 2 6 0" stroke="#3A2215" stroke-width="1.4" fill="none"/>
+              </g>
+              <g transform="translate(94 246) rotate(12)">
+                <ellipse cx="0" cy="0" rx="8.5" ry="5.5" fill="#5D3A26"/>
+                <path d="M-6.5 0 Q0 -2 6.5 0" stroke="#3A2215" stroke-width="1.4" fill="none"/>
+              </g>
+            </svg>
+            <div class="hero-caption">
+              <div>
+                <div class="hero-caption-title">카페 온기 · Café Ongi</div>
+                <div class="hero-caption-sub">매일 아침 정성껏 내리는 첫 잔</div>
+              </div>
+              <span class="hero-caption-tag">화–일 영업</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 가게 소개 섹션 -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Our Story</span>
+          <h2 class="section-title">골목 끝, 편안히 머무는 공간</h2>
+          <p class="section-desc">바쁜 하루의 속도를 잠시 늦추고 따뜻한 숨을 고르는 동네 쉼터입니다.</p>
+        </div>
+
+        <!-- 여기서 가게 소개 문구를 수정하세요 -->
+        <div class="about-story reveal">
+          <p class="about-quote">“좋은 커피는 멀리 있지 않고, 매일 걷는 동네 골목에 있습니다.”</p>
+          <p>
+            카페 온기는 오랫동안 머물러도 부담 없는 나무 테이블과 은은한 조명,
+            그리고 갓 갈아 내린 원두 향으로 하루를 채우는 작은 동네 카페입니다.
+          </p>
+          <p>
+            혼자 책을 읽기에도, 반가운 이웃과 조용히 이야기를 나누기에도 어울리는
+            따뜻한 한 잔을 정직하게 준비합니다.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5v-4z"/>
+                <path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/>
+                <path d="M9 5c0-1 .8-1.5.8-2.5M13 5c0-1 .8-1.5.8-2.5"/>
+              </svg>
+            </div>
+            <div>
+              <h3>정성껏 내리는 커피</h3>
+              <p>신선하게 로스팅한 원두를 매일 아침 직접 추출해 깔끔하고 고소한 향을 전합니다.</p>
+            </div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0-4 10.5V16h8v-2.5A6 6 0 0 0 12 3z"/>
+                <path d="M9 19h6M10 22h4"/>
+              </svg>
+            </div>
+            <div>
+              <h3>아늑한 동네 분위기</h3>
+              <p>따뜻한 우드 톤 인테리어와 편안한 좌석으로 혼자 와도, 함께 와도 여유롭습니다.</p>
+            </div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 15c0-4 3.5-7 8-7s8 3 8 7v2H4v-2z"/>
+                <path d="M9 11l1.5 2M14.5 11L13 13"/>
+              </svg>
+            </div>
+            <div>
+              <h3>매일 아침 굽는 디저트</h3>
+              <p>커피와 잘 어울리는 스콘과 작은 구움과자를 소량씩 정성스레 구워냅니다.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 대표 메뉴 3개 섹션 -->
+    <section id="menu">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Signature Menu</span>
+          <h2 class="section-title">카페 온기의 대표 메뉴</h2>
+          <p class="section-desc">처음 오신 분들도 편하게 즐기실 수 있는 가장 사랑받는 세 가지 메뉴입니다.</p>
+        </div>
+
+        <!-- 여기서 대표 메뉴 이름, 설명, 가격을 수정하세요 -->
+        <div class="menu-grid">
+          <!-- 메뉴 1 -->
+          <article class="menu-card reveal">
+            <div class="menu-thumb">
+              <span class="menu-badge">SIGNATURE 01</span>
+              <svg viewBox="0 0 240 165" role="img" aria-label="온기 크림 라떼 일러스트">
+                <ellipse cx="120" cy="144" rx="54" ry="8" fill="#C9B093" opacity="0.4"/>
+                <!-- 유리컵 -->
+                <path d="M84 52 L156 52 L149 138 Q148 144 140 144 L100 144 Q92 144 91 138 Z" fill="#FFFDF9" stroke="#D9C5AD" stroke-width="1.5"/>
+                <!-- 우유 층 -->
+                <path d="M89 88 L151 88 L147 136 Q146 140 140 140 L100 140 Q94 140 93 136 Z" fill="#F2E2CE"/>
+                <!-- 에스프레소 층 -->
+                <path d="M87 68 L153 68 L151 94 Q126 102 89 92 Z" fill="#9E6239"/>
+                <!-- 수제 바닐라 크림 -->
+                <path d="M82 54 Q96 36 114 44 Q130 30 148 44 Q162 46 156 64 Q120 74 84 64 Z" fill="#FFF8EE" stroke="#E8D8C5" stroke-width="1.2"/>
+                <!-- 시나몬/코코아 가루 -->
+                <circle cx="108" cy="49" r="1.6" fill="#A0653B"/>
+                <circle cx="124" cy="44" r="1.8" fill="#A0653B"/>
+                <circle cx="136" cy="51" r="1.5" fill="#A0653B"/>
+                <circle cx="118" cy="54" r="1.3" fill="#A0653B"/>
+              </svg>
+            </div>
+            <div class="menu-body">
+              <div class="menu-top">
+                <h3 class="menu-name">온기 크림 라떼</h3>
+                <span class="menu-price">5,800원</span>
+              </div>
+              <p class="menu-desc">
+                진하고 고소한 에스프레소 위에 직접 휘핑한 부드러운 바닐라 크림을 듬뿍 올려
+                달콤하고 진한 여운이 남는 시그니처 메뉴입니다.
+              </p>
+              <p class="menu-note">ICE / HOT 선택 가능 · 디카페인 변경 +500원</p>
+            </div>
+          </article>
+
+          <!-- 메뉴 2 -->
+          <article class="menu-card reveal">
+            <div class="menu-thumb">
+              <span class="menu-badge">SIGNATURE 02</span>
+              <svg viewBox="0 0 240 165" role="img" aria-label="오늘의 핸드드립 커피 일러스트">
+                <ellipse cx="116" cy="144" rx="52" ry="8" fill="#C9B093" opacity="0.4"/>
+                <!-- 드립 서버 -->
+                <path d="M86 92 L146 92 L152 134 Q152 142 140 142 L92 142 Q80 142 80 134 Z" fill="#FFFDF9" stroke="#D9C5AD" stroke-width="1.5"/>
+                <path d="M148 98 C168 98 168 128 150 130" fill="none" stroke="#C7AD92" stroke-width="5" stroke-linecap="round"/>
+                <!-- 내린 커피 -->
+                <path d="M83 112 L149 112 L151 133 Q151 140 140 140 L92 140 Q81 140 81 133 Z" fill="#7D4927"/>
+                <ellipse cx="116" cy="112" rx="33" ry="4" fill="#9E623A"/>
+                <!-- 드리퍼 -->
+                <path d="M76 52 L156 52 L134 92 L98 92 Z" fill="#FBF5EC" stroke="#D6C0A8" stroke-width="1.5"/>
+                <path d="M84 52 L148 52 L132 82 L100 82 Z" fill="#E6CFB4"/>
+                <!-- 드립 물줄기 -->
+                <path d="M116 92 L116 111" stroke="#6E3E20" stroke-width="2.2" stroke-dasharray="4 4" stroke-linecap="round"/>
+                <!-- 김 -->
+                <path d="M104 42 C100 34 108 26 104 18" fill="none" stroke="#C59872" stroke-width="2.4" stroke-linecap="round" opacity="0.75"/>
+                <path d="M124 40 C120 32 128 24 124 16" fill="none" stroke="#C59872" stroke-width="2.4" stroke-linecap="round" opacity="0.75"/>
+              </svg>
+            </div>
+            <div class="menu-body">
+              <div class="menu-top">
+                <h3 class="menu-name">오늘의 핸드드립</h3>
+                <span class="menu-price">5,500원</span>
+              </div>
+              <p class="menu-desc">
+                계절에 가장 잘 어울리는 싱글 오리진 원두를 엄선해 주문과 동시에 정성껏 내려
+                은은한 산미와 깔끔한 단맛을 살립니다.
+              </p>
+              <p class="menu-note">고소한 맛 / 화사한 맛 중 선택 가능</p>
+            </div>
+          </article>
+
+          <!-- 메뉴 3 -->
+          <article class="menu-card reveal">
+            <div class="menu-thumb">
+              <span class="menu-badge">SIGNATURE 03</span>
+              <svg viewBox="0 0 240 165" role="img" aria-label="시나몬 버터 스콘과 사과잼 일러스트">
+                <ellipse cx="120" cy="144" rx="76" ry="9" fill="#C9B093" opacity="0.38"/>
+                <!-- 도자기 접시 -->
+                <ellipse cx="120" cy="134" rx="76" ry="15" fill="#E8D8C5"/>
+                <ellipse cx="120" cy="130" rx="68" ry="12" fill="#FFFDF9"/>
+                <!-- 스콘 -->
+                <path d="M72 124 Q68 88 94 74 Q120 62 146 76 Q160 88 156 124 Q118 134 72 124 Z" fill="#D59A5D" stroke="#BA7D41" stroke-width="1.5"/>
+                <!-- 구운 윗면 크랙 -->
+                <path d="M84 96 Q116 88 144 98" fill="none" stroke="#B87638" stroke-width="2" stroke-linecap="round"/>
+                <path d="M98 84 Q118 78 134 86" fill="none" stroke="#F0C892" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- 설탕 아이싱/가루 -->
+                <circle cx="100" cy="108" r="2.2" fill="#FFF3E0" opacity="0.8"/>
+                <circle cx="126" cy="106" r="2.5" fill="#FFF3E0" opacity="0.8"/>
+                <circle cx="138" cy="116" r="2" fill="#FFF3E0" opacity="0.8"/>
+                <!-- 작은 잼 종지 -->
+                <ellipse cx="170" cy="121" rx="20" ry="7" fill="#FFFDF9" stroke="#DECCB7" stroke-width="1.2"/>
+                <ellipse cx="170" cy="120" rx="15" ry="4.5" fill="#C76246"/>
+                <!-- 시나몬 스틱 -->
+                <rect x="64" y="122" width="38" height="7" rx="3.5" transform="rotate(-14 64 122)" fill="#7E4826"/>
+              </svg>
+            </div>
+            <div class="menu-body">
+              <div class="menu-top">
+                <h3 class="menu-name">시나몬 버터 스콘</h3>
+                <span class="menu-price">4,200원</span>
+              </div>
+              <p class="menu-desc">
+                발효 버터 풍미가 가득한 반죽에 향긋한 시나몬을 더해 겉은 바삭하고 속은 촉촉하게
+                구웠습니다. 수제 사과잼과 함께 드립니다.
+              </p>
+              <p class="menu-note">따뜻하게 데워 드립니다 · 포장 가능</p>
+            </div>
+          </article>
+        </div>
+
+        <p class="menu-footnote">※ 위 메뉴와 가격은 예시 정보입니다. 매장 사정에 따라 구성이 달라질 수 있습니다.</p>
+      </div>
+    </section>
+
+    <!-- 영업시간 & 오시는 길 섹션 -->
+    <section class="visit-section" id="hours">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Visit Us</span>
+          <h2 class="section-title">영업시간과 오시는 길</h2>
+          <p class="section-desc">언제든 가볍게 들르실 수 있도록 영업 안내와 골목 약도를 준비했습니다.</p>
+        </div>
+
+        <div class="visit-grid">
+          <!-- 영업시간 카드 -->
+          <div class="info-card reveal">
+            <div class="card-heading">
+              <div class="card-heading-left">
+                <span class="card-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+                  </svg>
+                </span>
+                <h3>영업시간</h3>
+              </div>
+              <span class="status-pill" id="live-status" aria-live="polite">영업 안내</span>
+            </div>
+
+            <!-- 여기서 영업시간을 수정하세요 (하단 스크립트 시간도 함께 맞춰 주세요) -->
+            <dl class="hours-list">
+              <div class="hours-row">
+                <dt>화요일 – 금요일</dt>
+                <dd>09:00 – 21:00</dd>
+              </div>
+              <div class="hours-row">
+                <dt>토요일 – 일요일</dt>
+                <dd>10:00 – 20:00</dd>
+              </div>
+              <div class="hours-row is-holiday">
+                <dt>정기 휴무</dt>
+                <dd>매주 월요일</dd>
+              </div>
+            </dl>
+
+            <div class="notice-box">
+              <strong>라스트오더:</strong> 마감 30분 전까지 주문 가능합니다.<br>
+              공휴일 및 임시 휴무는 매장 입구 안내문으로 미리 알려 드립니다.
+            </div>
+          </div>
+
+          <!-- 오시는 길 카드 -->
+          <div class="info-card reveal" id="location">
+            <div class="card-heading">
+              <div class="card-heading-left">
+                <span class="card-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/>
+                    <circle cx="12" cy="10" r="2.2"/>
+                  </svg>
+                </span>
+                <h3>오시는 길</h3>
+              </div>
+            </div>
+
+            <!-- 인라인 SVG 동네 약도 -->
+            <div class="map-frame">
+              <svg viewBox="0 0 460 220" role="img" aria-label="온기역 2번 출구에서 도보 5분 거리의 카페 온기 약도">
+                <rect width="460" height="220" fill="#F4EBDD"/>
+                <!-- 공원 영역 -->
+                <rect x="308" y="18" width="132" height="72" rx="14" fill="#DCE6D5"/>
+                <text x="374" y="59" text-anchor="middle" font-size="12" font-weight="600" fill="#4D6B4A" font-family="sans-serif">골목 쉼터 공원</text>
+                <!-- 건물 블록 -->
+                <rect x="26" y="20" width="94" height="58" rx="10" fill="#EAE0D0"/>
+                <rect x="164" y="20" width="98" height="58" rx="10" fill="#EAE0D0"/>
+                <rect x="164" y="136" width="114" height="62" rx="10" fill="#EAE0D0"/>
+                <text x="221" y="172" text-anchor="middle" font-size="11.5" fill="#7D695A" font-family="sans-serif">작은 서점</text>
+                <rect x="318" y="136" width="122" height="62" rx="10" fill="#EAE0D0"/>
+                <!-- 큰 도로 -->
+                <rect x="0" y="92" width="460" height="28" fill="#FFFDF9"/>
+                <line x1="0" y1="106" x2="460" y2="106" stroke="#E5D7C6" stroke-width="2" stroke-dasharray="10 8"/>
+                <!-- 골목길 -->
+                <rect x="130" y="0" width="22" height="220" fill="#FFFDF9"/>
+                <rect x="278" y="0" width="20" height="220" fill="#FFFDF9"/>
+                <!-- 도보 경로 점선 -->
+                <path d="M74 128 L74 106 L288 106 L288 66" fill="none" stroke="#B86B3B" stroke-width="3.5" stroke-dasharray="6 6" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- 지하철역 표시 -->
+                <g transform="translate(40 132)">
+                  <rect width="74" height="28" rx="14" fill="#3B2A20"/>
+                  <text x="37" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFDF9" font-family="sans-serif">온기역 2번</text>
+                </g>
+                <!-- 도보 5분 배지 -->
+                <g transform="translate(174 88)">
+                  <rect width="72" height="22" rx="11" fill="#F3E1D2" stroke="#D7A474" stroke-width="1"/>
+                  <text x="36" y="15" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9A552B" font-family="sans-serif">도보 5분</text>
+                </g>
+                <!-- 카페 핀 -->
+                <g transform="translate(288 58)">
+                  <circle cx="0" cy="0" r="24" fill="#B86B3B" opacity="0.16"/>
+                  <path d="M0 8 C-11 -4 -14 -12 -14 -19 A14 14 0 1 1 14 -19 C14 -12 11 -4 0 8 Z" fill="#B86B3B"/>
+                  <circle cx="0" cy="-19" r="5.5" fill="#FFFDF9"/>
+                </g>
+                <g transform="translate(244 8)">
+                  <rect width="88" height="24" rx="12" fill="#FFFDF9" stroke="#B86B3B" stroke-width="1.4"/>
+                  <text x="44" y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3B2A20" font-family="sans-serif">카페 온기</text>
+                </g>
+                <text x="20" y="206" font-size="10.5" fill="#8C7668" font-family="sans-serif">※ 위치 설명을 돕기 위한 예시 약도입니다</text>
+              </svg>
+            </div>
+
+            <!-- 여기서 주소와 연락처를 수정하세요 -->
+            <div class="address-block">
+              <p class="address-text" id="cafe-address">서울 마포구 온기길 12, 1층</p>
+              <ul class="direction-list">
+                <li><span class="direction-dot" aria-hidden="true">•</span><span>온기역 2번 출구에서 골목 쉼터 공원 방향으로 도보 5분</span></li>
+                <li><span class="direction-dot" aria-hidden="true">•</span><span>전용 주차장은 없으며 인근 공영주차장을 이용해 주세요</span></li>
+                <li><span class="direction-dot" aria-hidden="true">•</span><span>전화 문의: <a href="tel:02-000-0000" style="text-decoration: underline; text-underline-offset: 3px;">02-000-0000</a></span></li>
+              </ul>
+            </div>
+
+            <div class="location-actions">
+              <button type="button" class="btn btn-primary" id="copy-address-btn">주소 복사하기</button>
+              <a href="tel:02-000-0000" class="btn btn-secondary">전화 연결</a>
+            </div>
+            <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-brand">카페 온기</div>
+      <p class="footer-tagline">오늘도 따뜻한 하루 보내세요.</p>
+      <p class="footer-info">
+        서울 마포구 온기길 12, 1층 · 화–금 09:00–21:00 / 토–일 10:00–20:00 (월요일 휴무)<br>
+        문의 02-000-0000
+      </p>
+      <p class="footer-copy">&copy; 2026 카페 온기 (Café Ongi). 예시 정보로 제작된 동네 카페 소개 페이지입니다.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. 부드러운 스크롤 등장 효과 활성화 (JS 실행 가능 시에만 숨김 적용)
+      var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var revealTargets = document.querySelectorAll(".reveal");
+
+      if (!prefersReducedMotion && "IntersectionObserver" in window) {
+        document.documentElement.classList.add("js-reveal");
+        var observer = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        revealTargets.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        revealTargets.forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+
+      // 2. 스크롤 시 상단 헤더 그림자
+      var header = document.getElementById("site-header");
+      function updateHeaderShadow() {
+        if (window.scrollY > 12) {
+          header.classList.add("scrolled");
+        } else {
+          header.classList.remove("scrolled");
+        }
+      }
+      updateHeaderShadow();
+      window.addEventListener("scroll", updateHeaderShadow, { passive: true });
+
+      // 3. 모바일 햄버거 메뉴 토글
+      var menuToggle = document.getElementById("menu-toggle");
+      var navMenu = document.getElementById("nav-menu");
+      var iconOpen = document.getElementById("menu-icon-open");
+      var iconClose = document.getElementById("menu-icon-close");
+
+      function setMenuOpen(isOpen) {
+        navMenu.classList.toggle("open", isOpen);
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "메뉴 닫기" : "메뉴 열기");
+        iconOpen.style.display = isOpen ? "none" : "block";
+        iconClose.style.display = isOpen ? "block" : "none";
+      }
+
+      menuToggle.addEventListener("click", function () {
+        setMenuOpen(!navMenu.classList.contains("open"));
+      });
+
+      navMenu.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          setMenuOpen(false);
+        });
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && navMenu.classList.contains("open")) {
+          setMenuOpen(false);
+          menuToggle.focus();
+        }
+      });
+
+      // 4. 현재 시각 기준 영업 상태 자동 표시
+      //    (영업시간을 변경할 경우 아래 시간을 함께 수정하세요)
+      var liveStatus = document.getElementById("live-status");
+      function updateLiveStatus() {
+        var now = new Date();
+        var day = now.getDay(); // 0: 일, 1: 월, ..., 6: 토
+        var minutes = now.getHours() * 60 + now.getMinutes();
+
+        if (day === 1) {
+          liveStatus.textContent = "오늘은 정기 휴무";
+          liveStatus.className = "status-pill closed";
+          return;
+        }
+
+        var isWeekend = day === 0 || day === 6;
+        var openMin = isWeekend ? 10 * 60 : 9 * 60;
+        var closeMin = isWeekend ? 20 * 60 : 21 * 60;
+        var lastOrderMin = closeMin - 30;
+
+        if (minutes >= openMin && minutes < lastOrderMin) {
+          liveStatus.textContent = "지금 영업 중";
+          liveStatus.className = "status-pill open";
+        } else if (minutes >= lastOrderMin && minutes < closeMin) {
+          liveStatus.textContent = "라스트오더 진행 중";
+          liveStatus.className = "status-pill open";
+        } else {
+          liveStatus.textContent = "영업 종료";
+          liveStatus.className = "status-pill closed";
+        }
+      }
+      updateLiveStatus();
+
+      // 5. 주소 복사 버튼
+      var copyBtn = document.getElementById("copy-address-btn");
+      var addressEl = document.getElementById("cafe-address");
+      var feedbackEl = document.getElementById("copy-feedback");
+      var feedbackTimer = null;
+
+      function showFeedback(message) {
+        feedbackEl.textContent = message;
+        if (feedbackTimer) {
+          clearTimeout(feedbackTimer);
+        }
+        feedbackTimer = setTimeout(function () {
+          feedbackEl.textContent = "";
+        }, 2800);
+      }
+
+      function fallbackCopy(text) {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.left = "-9999px";
+        document.body.appendChild(area);
+        area.select();
+        var copied = false;
+        try {
+          copied = document.execCommand("copy");
+        } catch (err) {
+          copied = false;
+        }
+        document.body.removeChild(area);
+        return copied;
+      }
+
+      copyBtn.addEventListener("click", function () {
+        var address = addressEl.textContent.trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(address).then(function () {
+            showFeedback("주소를 복사했어요: " + address);
+          }).catch(function () {
+            if (fallbackCopy(address)) {
+              showFeedback("주소를 복사했어요: " + address);
+            } else {
+              showFeedback("복사에 실패했어요. 주소를 직접 선택해 주세요.");
+            }
+          });
+        } else if (fallbackCopy(address)) {
+          showFeedback("주소를 복사했어요: " + address);
+        } else {
+          showFeedback("복사에 실패했어요. 주소를 직접 선택해 주세요.");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
